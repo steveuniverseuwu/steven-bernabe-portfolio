@@ -1,4 +1,4 @@
-// Steven Bernabe, QA portfolio. Scroll highlighting, heading ticks, sliding nav pill and heading reveal.
+// Steven Bernabe, Web Development & QA portfolio. Scroll highlighting, heading ticks, sliding nav pill and heading reveal.
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
@@ -150,7 +150,7 @@
   // ---- Typing line in the hero ----
   const typed = document.getElementById('typed');
   if (typed && !reduce) {
-    const list = ['to my QA portfolio', 'I am Steven Bernabe', 'I test, report, and retest'];
+    const list = ['Welcome to my Web Dev & QA portfolio', 'I build web apps & UI/UX', 'I test, report, and retest'];
     let i = 0, n = 0, del = false;
     typed.textContent = '';
     (function tick() {
@@ -299,7 +299,7 @@
 
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('contactName').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
@@ -323,90 +323,173 @@
         return;
       }
 
-      // Button loading transition for tactile feel
+      alertBox.style.display = 'none';
+      alertBox.className = 'form-alert';
+
+      const formData = new FormData(contactForm);
+      formData.append('access_key', '6cbac81b-1083-4cc3-8719-4e39e4902160');
+      formData.append('subject', 'New Portfolio Inquiry from ' + name);
+
+      // Button loading state
       const origBtnContent = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `
           <span class="spinner" aria-hidden="true"></span>
-          <span>Delivering...</span>
+          <span>Sending...</span>
         `;
       }
 
-      setTimeout(() => {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Populate personalized user name in modern modal
+          const alertNameEl = document.getElementById('alertUserName');
+          if (alertNameEl) alertNameEl.textContent = name;
+
+          // Trigger High-End Custom Modal
+          initSuccessModal();
+          const modal = getSuccessModal();
+          if (modal && typeof modal.showModal === 'function') {
+            root.classList.add('lock');
+            modal.showModal();
+          } else if (modal) {
+            root.classList.add('lock');
+            modal.setAttribute('open', '');
+          }
+
+          // Inline confirmation update (safe text handling)
+          alertBox.className = 'form-alert success';
+          alertBox.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Inquiry Sent! ';
+          alertBox.append(strong, `Thank you, ${name}. Your message has been delivered successfully.`);
+          alertBox.style.display = 'block';
+
+          contactForm.reset();
+        } else {
+          throw new Error((data && data.message) || 'Submission failed.');
+        }
+      } catch (err) {
+        alertBox.className = 'form-alert error';
+        alertBox.innerHTML = '<strong>Could not send your message right now.</strong> Please try again or email me directly at <a href="mailto:2301101767@student.buksu.edu.ph">2301101767@student.buksu.edu.ph</a>.';
+        alertBox.style.display = 'block';
+      } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = origBtnContent;
         }
-
-        // Populate personalized user name in modern modal
-        const alertNameEl = document.getElementById('alertUserName');
-        if (alertNameEl) alertNameEl.textContent = name;
-
-        // Trigger High-End Custom Modal (Challenge Requirement: Success Alert on submit)
-        initSuccessModal();
-        const modal = getSuccessModal();
-        if (modal && typeof modal.showModal === 'function') {
-          root.classList.add('lock');
-          modal.showModal();
-        } else if (modal) {
-          root.classList.add('lock');
-          modal.setAttribute('open', '');
-        }
-
-        // Inline confirmation update
-        alertBox.className = 'form-alert success';
-        alertBox.innerHTML = `<strong>Inquiry Sent!</strong> Thank you, ${name}. Your message has been logged successfully.`;
-        alertBox.style.display = 'block';
-
-        contactForm.reset();
-      }, 350);
+      }
     });
   }
 
-  // ---- Dynamic GitHub Repositories Fetcher (Bonus Challenge Requirement) ----
+  // ---- Dynamic GitHub Repositories Fetcher (Personal + Collaborative Team Repos) ----
   const repoBox = document.getElementById('githubRepos');
   if (repoBox) {
-    fetch('https://api.github.com/users/steveuniverseuwu/repos?sort=updated&per_page=6')
-      .then((res) => {
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json();
-      })
-      .then((repos) => {
-        if (!Array.isArray(repos) || repos.length === 0) {
-          repoBox.innerHTML = '<p class="repo-empty">No public repositories found.</p>';
-          return;
-        }
-        repoBox.innerHTML = repos.map((repo) => `
+    const collabRepos = [
+      'Jinotaer/BUKSU-GRADING-SYSTEM',
+      'Jinotaer/Mini-Library-Ni-Pjonskie'
+    ];
+
+    const defaultDescriptions = {
+      'steveuniverseuwu/steven-bernabe-portfolio': 'Personal web development and QA portfolio website featuring interactive test deliverables and theme switching.',
+      'Jinotaer/BUKSU-GRADING-SYSTEM': 'Full-stack React, Node.js, and MongoDB academic grading and consultation system for Bukidnon State University.',
+      'Jinotaer/Mini-Library-Ni-Pjonskie': 'Full-stack Laravel MVC library management system for book inventory, student records, borrowing, and fines.'
+    };
+
+    const fallbackRepos = [
+      {
+        full_name: 'steveuniverseuwu/steven-bernabe-portfolio',
+        name: 'steven-bernabe-portfolio',
+        html_url: 'https://github.com/steveuniverseuwu/steven-bernabe-portfolio',
+        description: defaultDescriptions['steveuniverseuwu/steven-bernabe-portfolio'],
+        language: 'HTML',
+        stargazers_count: 0,
+        forks_count: 0
+      },
+      {
+        full_name: 'Jinotaer/BUKSU-GRADING-SYSTEM',
+        name: 'BUKSU-GRADING-SYSTEM',
+        html_url: 'https://github.com/Jinotaer/BUKSU-GRADING-SYSTEM',
+        description: defaultDescriptions['Jinotaer/BUKSU-GRADING-SYSTEM'],
+        language: 'JavaScript',
+        stargazers_count: 0,
+        forks_count: 0
+      },
+      {
+        full_name: 'Jinotaer/Mini-Library-Ni-Pjonskie',
+        name: 'Mini-Library-Ni-Pjonskie',
+        html_url: 'https://github.com/Jinotaer/Mini-Library-Ni-Pjonskie',
+        description: defaultDescriptions['Jinotaer/Mini-Library-Ni-Pjonskie'],
+        language: 'PHP',
+        stargazers_count: 0,
+        forks_count: 0
+      }
+    ];
+
+    function renderRepos(repos) {
+      if (!Array.isArray(repos) || repos.length === 0) {
+        repoBox.innerHTML = '<p class="repo-empty">No public repositories found.</p>';
+        return;
+      }
+      repoBox.innerHTML = repos.map((repo) => {
+        const desc = (repo.description && repo.description.trim())
+          || defaultDescriptions[repo.full_name]
+          || 'Public GitHub repository.';
+        const lang = repo.language || 'Web';
+        const stars = typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0;
+        const forks = typeof repo.forks_count === 'number' ? repo.forks_count : 0;
+        return `
           <a class="repo-card" href="${repo.html_url}" target="_blank" rel="noopener">
             <div class="repo-top">
               <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
               <strong class="repo-title">${repo.name}</strong>
             </div>
-            <p class="repo-text">${repo.description || 'Public GitHub repository by Steven Bernabe.'}</p>
+            <p class="repo-text">${desc}</p>
             <div class="repo-foot">
-              <span class="repo-badge">${repo.language || 'Web'}</span>
-              <span class="repo-stat">★ ${repo.stargazers_count}</span>
-              <span class="repo-stat">⑂ ${repo.forks_count}</span>
-            </div>
-          </a>
-        `).join('');
-      })
-      .catch((err) => {
-        // Fallback card if offline or rate-limited
-        repoBox.innerHTML = `
-          <a class="repo-card" href="https://github.com/steveuniverseuwu/steven-bernabe-portfolio" target="_blank" rel="noopener">
-            <div class="repo-top">
-              <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
-              <strong class="repo-title">steven-bernabe-portfolio</strong>
-            </div>
-            <p class="repo-text">Personal portfolio website showcasing web development and QA test deliverables.</p>
-            <div class="repo-foot">
-              <span class="repo-badge">HTML / CSS / JS</span>
-              <span class="repo-stat">★ 0</span>
+              <span class="repo-badge">${lang}</span>
+              <span class="repo-stat">★ ${stars}</span>
+              <span class="repo-stat">⑂ ${forks}</span>
             </div>
           </a>`;
+      }).join('');
+    }
+
+    const fetchJson = (url) => fetch(url).then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+
+    Promise.allSettled([
+      fetchJson('https://api.github.com/users/steveuniverseuwu/repos?sort=updated&per_page=6'),
+      ...collabRepos.map((slug) => fetchJson('https://api.github.com/repos/' + slug))
+    ]).then((results) => {
+      const merged = [];
+      const seen = new Set();
+      const addRepo = (r) => {
+        if (!r || !r.html_url) return;
+        const key = (r.full_name || r.name).toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push(r);
+      };
+
+      if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
+        results[0].value.forEach(addRepo);
+      }
+      results.slice(1).forEach((res) => {
+        if (res.status === 'fulfilled') addRepo(res.value);
       });
+
+      renderRepos(merged.length > 0 ? merged : fallbackRepos);
+    }).catch(() => {
+      renderRepos(fallbackRepos);
+    });
   }
 
 

@@ -8,15 +8,15 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>try{if(localStorage.getItem("theme")==="pink")document.documentElement.dataset.theme="pink"}catch(e){}</script>
-<title>Steven Benedict T. Bernabe | QA Internship Portfolio</title>
-<meta name="description" content="Final-year BS Information Technology student seeking a Quality Assurance internship. Features capstone QA deliverables, test plans, test cases, and bug reports.">
+<title>Steven Benedict T. Bernabe | Web Development & Quality Assurance Portfolio</title>
+<meta name="description" content="Final-year BS Information Technology student focused on Web Development, Quality Assurance, and UI/UX. Features web projects, capstone QA deliverables, test plans, test cases, and bug reports.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Steven Benedict T. Bernabe | QA Internship Portfolio">
-<meta property="og:description" content="Final-year BS Information Technology student seeking a Quality Assurance internship. Features capstone QA deliverables, test plans, test cases, and bug reports.">
+<meta property="og:title" content="Steven Benedict T. Bernabe | Web Development & Quality Assurance Portfolio">
+<meta property="og:description" content="Final-year BS Information Technology student focused on Web Development, Quality Assurance, and UI/UX. Features web projects, capstone QA deliverables, test plans, test cases, and bug reports.">
 <meta property="og:image" content="assets/images/chainguard-home.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Steven Benedict T. Bernabe | QA Internship Portfolio">
-<meta name="twitter:description" content="Final-year BS Information Technology student seeking a Quality Assurance internship.">
+<meta name="twitter:title" content="Steven Benedict T. Bernabe | Web Development & Quality Assurance Portfolio">
+<meta name="twitter:description" content="Final-year BS Information Technology student focused on Web Development, Quality Assurance, and UI/UX.">
 <meta name="twitter:image" content="assets/images/chainguard-home.webp">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%239b3bea'/%3E%3Cstop%20offset='1'%20stop-color='%23ff4fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,Helvetica,sans-serif'%20font-weight='700'%20font-size='32'%20text-anchor='middle'%20fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -50,13 +50,13 @@
 <main id="top" class="wrap">
 <div class="hero">
 <div>
-<p class="welcome"><span class="sr">Welcome to my QA portfolio</span><span aria-hidden="true">Welcome <span class="typed" id="typed">to my QA portfolio</span><i class="caret"></i></span></p>
+<p class="welcome"><span class="sr">Welcome to my Web Dev & QA portfolio</span><span aria-hidden="true"><span class="typed" id="typed">Welcome to my Web Dev & QA portfolio</span><i class="caret"></i></span></p>
 <h1>Steven Benedict T. Bernabe</h1>
-<p class="lead">Final-year BS Information Technology student looking for a Quality Assurance internship. I write test cases, test features by hand, report bugs, and check that fixes work.</p>
+<p class="lead">Final-year BS Information Technology student focused on Web Development, Quality Assurance, and UI/UX design. I build responsive web interfaces, write test cases, test features manually, report defects, and verify fixes.</p>
 <div class="btns">
 <a class="btn main" href="#projects">View Projects & QA Work</a>
 <a class="btn" href="#contact">Get in touch</a>
-<a class="btn" href="assets/docs/Bernabe_Steven_Resume_QA.pdf" download>Download resume</a>
+<a class="btn" href="assets/docs/Bernabe_Steven_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
 </div>
 </div>
 <figure class="photo">
@@ -81,7 +81,7 @@
 <div><dt>Studying</dt><dd>BS Information Technology, Bukidnon State University</dd></div>
 <div><dt>Expected graduation</dt><dd>2027 (SY 2026–2027)</dd></div>
 <div><dt>Academic standing</dt><dd>Consistent Dean’s Lister</dd></div>
-<div><dt>Focus</dt><dd>Quality Assurance</dd></div>
+<div><dt>Focus</dt><dd>Web Development, Quality Assurance & UI/UX</dd></div>
 </dl>
 
 <section class="row" id="projects">
@@ -138,6 +138,81 @@
 
 <div class="project-card">
 <div class="proj-head">
+<span class="tag">Full-Stack Web App & QA</span>
+<h3>BukSU Grading System</h3>
+</div>
+<p>A full-stack academic grading and consultation platform built for Bukidnon State University with role-based portals for admins, instructors, and students. Includes grade tracking, activity management, PDF and Google Sheets exports, Google OAuth, and security controls.</p>
+<figure class="shot"><img src="assets/images/buksu-grading-home.webp" width="1400" height="710" loading="lazy" alt="Screenshot of the BukSU Grading System login interface with institutional Google sign-in"><figcaption>The BukSU Grading System login and institutional Google sign-in interface.</figcaption></figure>
+<div class="two">
+<div>
+<p class="group">What I Contributed & Key Features</p>
+<ul class="plain">
+<li>Implemented full-stack bug fixes across grade management, archive recovery, monitoring logs, and PDF/final grade exports.</li>
+<li>Hardened login security with brute-force protection, password validation, and reCAPTCHA integration.</li>
+<li>Maintained structured test case scenarios and a consolidated bug resolution log across 30+ assigned defects.</li>
+<li>Integrated role-based React dashboards connected to Express REST APIs and MongoDB.</li>
+</ul>
+</div>
+<div>
+<p class="group">Technologies Used</p>
+<ul class="chips">
+<li>React & Vite</li>
+<li>Tailwind CSS</li>
+<li>Node.js & Express</li>
+<li>MongoDB</li>
+<li>Google OAuth</li>
+<li>QA & Bug Tracking</li>
+</ul>
+<div class="btns spaced" style="margin-top:1.25rem;">
+<a class="btn main" href="https://github.com/Jinotaer/BUKSU-GRADING-SYSTEM" target="_blank" rel="noopener">
+<svg class="btn-git-ico" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+<span>View GitHub Repository</span>
+<span class="btn-arrow" aria-hidden="true">&rarr;</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="project-card">
+<div class="proj-head">
+<span class="tag">Laravel MVC Web App</span>
+<h3>Mini Library Management System</h3>
+</div>
+<p>A full-stack library management web application engineered in Laravel using MVC architecture. Streamlines book inventory tracking, author cataloging, student records, borrow and return workflows, and automated overdue fine computation.</p>
+<figure class="shot"><img src="assets/images/mini-library-home.webp" width="1400" height="710" loading="lazy" alt="Screenshot of the Mini Library Management System landing page with borrow tracking and inventory snapshot"><figcaption>The Mini Library Management System landing page and snapshot preview.</figcaption></figure>
+<div class="two">
+<div>
+<p class="group">Key Features</p>
+<ul class="plain">
+<li>Real-time library dashboard displaying total books, available vs. borrowed copies, and active loan status.</li>
+<li>Full CRUD management for books, many-to-many author catalogs, students, and borrowing transactions.</li>
+<li>Search, filtering, automated fine tracking, and staff authentication built with Laravel Breeze.</li>
+</ul>
+</div>
+<div>
+<p class="group">Technologies Used</p>
+<ul class="chips">
+<li>PHP & Laravel</li>
+<li>MVC Architecture</li>
+<li>Blade & Tailwind CSS</li>
+<li>Alpine.js</li>
+<li>Vite</li>
+<li>MySQL / SQLite</li>
+</ul>
+<div class="btns spaced" style="margin-top:1.25rem;">
+<a class="btn main" href="https://github.com/Jinotaer/Mini-Library-Ni-Pjonskie" target="_blank" rel="noopener">
+<svg class="btn-git-ico" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+<span>View GitHub Repository</span>
+<span class="btn-arrow" aria-hidden="true">&rarr;</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="project-card">
+<div class="proj-head">
 <span class="tag">Live Web Application</span>
 <h3>Interactive Web Developer Portfolio & Showcase</h3>
 </div>
@@ -178,40 +253,12 @@
 </div>
 </div>
 
-<div class="project-card">
-<div class="proj-head">
-<span class="tag">System Prototype</span>
-<h3>IT Asset & Helpdesk Tracking Portal (Mock Prototype)</h3>
-</div>
-<p>A conceptual web portal designed for educational IT infrastructure to track hardware inventory, monitor maintenance schedules, and triage technical support requests with simulated SQL database integrity checks and test documentation.</p>
-<div class="two">
-<div>
-<p class="group">Core Capabilities</p>
-<ul class="plain">
-<li>Hardware inventory registration and status monitoring (Active, Repair, Retired).</li>
-<li>Helpdesk ticket submission and triage workflow.</li>
-<li>Designed test cases covering user permissions and data integrity checks.</li>
-</ul>
-</div>
-<div>
-<p class="group">Technologies & Skills</p>
-<ul class="chips">
-<li>HTML5 / CSS3</li>
-<li>JavaScript</li>
-<li>PHP & MySQL (Concept)</li>
-<li>Test Case Design</li>
-<li>UI/UX Wireframing</li>
-</ul>
-</div>
-</div>
-</div>
-
 <div class="github-section">
 <div class="proj-head">
 <span class="tag">Live API Integration</span>
 <h3>Open Source Repositories (Live from GitHub API)</h3>
 </div>
-<p>Repositories fetched dynamically from <a class="gh-handle" href="https://github.com/steveuniverseuwu" target="_blank" rel="noopener">@steveuniverseuwu</a> via the GitHub REST API:</p>
+<p>Repositories fetched dynamically from <a class="gh-handle" href="https://github.com/steveuniverseuwu" target="_blank" rel="noopener">@steveuniverseuwu</a> and collaborative team projects via the GitHub REST API:</p>
 <div class="repo-grid" id="githubRepos" role="region" aria-label="GitHub Repositories">
 <div class="repo-loading">Loading repositories from GitHub...</div>
 </div>
@@ -220,6 +267,24 @@
 <section class="row" id="skills">
 <h2>Skills</h2>
 <div class="skills-layout">
+<div>
+<p class="group">Web development</p>
+<ul class="chips">
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+<li>PHP</li>
+<li>Laravel</li>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+</ul>
+<p class="group">UI/UX and design</p>
+<ul class="chips">
+<li>UI/UX design</li>
+<li>Graphic design</li>
+<li>Data analytics</li>
+</ul>
+</div>
 <div>
 <p class="group">Quality assurance</p>
 <ul class="chips">
@@ -230,24 +295,6 @@
 <li>Retesting</li>
 <li>Requirements review</li>
 <li>Data integrity checking</li>
-</ul>
-</div>
-<div>
-<p class="group">Data and design</p>
-<ul class="chips">
-<li>Data analytics</li>
-<li>Graphic design</li>
-<li>UI/UX design</li>
-</ul>
-<p class="group">Web development (working knowledge)</p>
-<ul class="chips">
-<li>HTML</li>
-<li>CSS</li>
-<li>JavaScript</li>
-<li>PHP</li>
-<li>Laravel</li>
-<li>MySQL</li>
-<li>PostgreSQL</li>
 </ul>
 </div>
 </div>
@@ -291,15 +338,15 @@
     </div>
     <h3 class="contact-heading">Let's Connect & Collaborate</h3>
     <p class="contact-subtext">
-      Seeking a 490-hour On-the-Job Training (OJT) role in Quality Assurance and Web Development starting February 2027. Send a direct message using the form or connect through my verified profiles.
+      Seeking a 490-hour On-the-Job Training (OJT) role in Web Development, Quality Assurance, and UI/UX starting February 2027. Send a direct message using the form or connect through my verified profiles.
     </p>
 
     <div class="btns spaced contact-downloads">
-      <a class="btn main dl-btn" href="assets/docs/Bernabe_Steven_Resume_QA.pdf" download>
+      <a class="btn main dl-btn" href="assets/docs/Bernabe_Steven_Resume.pdf" target="_blank" rel="noopener">
         <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Download Resume</span>
       </a>
-      <a class="btn dl-btn" href="assets/docs/Bernabe_Steven_CV_QA.pdf" download>
+      <a class="btn dl-btn" href="assets/docs/Bernabe_Steven_CV.pdf" target="_blank" rel="noopener">
         <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Download CV</span>
       </a>
@@ -360,11 +407,13 @@
     </div>
 
     <form class="contact-form" id="contactForm" novalidate>
+      <input type="checkbox" name="botcheck" style="display: none;">
+
       <div class="form-group">
         <label for="contactName">Your Name <span class="req">*</span></label>
         <div class="input-with-ico">
           <svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <input type="text" id="contactName" name="name" required placeholder="Arielle Mancia (Mata Technologies)" autocomplete="name">
+          <input type="text" id="contactName" name="name" required placeholder="Alex Reyes (Company Name)" autocomplete="name">
         </div>
       </div>
 
@@ -372,7 +421,7 @@
         <label for="contactEmail">Your Work Email <span class="req">*</span></label>
         <div class="input-with-ico">
           <svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <input type="email" id="contactEmail" name="email" required placeholder="arielle.mancia@mata.ph" autocomplete="email">
+          <input type="email" id="contactEmail" name="email" required placeholder="hiring@company.com" autocomplete="email">
         </div>
       </div>
 
@@ -380,7 +429,7 @@
         <label for="contactMessage">Your Message <span class="req">*</span></label>
         <div class="input-with-ico textarea-ico-wrap">
           <svg class="field-ico textarea-f-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <textarea id="contactMessage" name="message" rows="4" required placeholder="Hello Steven, we would like to invite you for an internship interview at Mata Tech..."></textarea>
+          <textarea id="contactMessage" name="message" rows="4" required placeholder="Hi Steven, we would like to connect regarding an internship opportunity..."></textarea>
         </div>
       </div>
 
@@ -644,7 +693,7 @@ WHERE case_number = 'CASE-4001';
       </div>
       <div class="alert-meta-line">
         <span class="meta-label">Destination</span>
-        <span class="meta-val">stevenbenedicttbernabe@gmail.com</span>
+        <span class="meta-val">2301101767@student.buksu.edu.ph</span>
       </div>
       <div class="alert-meta-line">
         <span class="meta-label">Status</span>
@@ -659,7 +708,7 @@ WHERE case_number = 'CASE-4001';
   </div>
 </dialog>
 
-<script src="script.js?v=26"></script>
+<script src="script.js?v=29"></script>
 
 
 
